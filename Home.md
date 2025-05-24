@@ -1,8 +1,8 @@
-# Welcome to AutoCollection
+The welcome page is already in Markdown format. Here it is:
 
-[![main](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/main.yml/badge.svg)](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/main.yml)
-[![continuous](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/continuous.yml/badge.svg)](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/continuous.yml)
-[![NuGet](https://img.shields.io/nuget/v/AutoCollection.svg)](https://www.nuget.org/packages/AutoCollection/)
+# AutoCollection
+
+[![main](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/main.yml/badge.svg)](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/main.yml)[![continuous](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/continuous.yml/badge.svg)](https://github.com/ChaseFlorell/AutoCollection/actions/workflows/continuous.yml) [![NuGet](https://img.shields.io/nuget/v/AutoCollection.svg)](https://www.nuget.org/packages/AutoCollection/)
 
 ## What is AutoCollection?
 
@@ -16,12 +16,15 @@ AutoCollection is a lightweight .NET source generator that eliminates boilerplat
 - **Customizable** - Use default implementation or provide your own backing field and constructor
 - **Lightweight** - Generates only the code you need with no performance overhead
 
-## Quick Installation
+## Quick Start
+
+### Installation
+
+Install the AutoCollection package via NuGet:
 
 ```shell script
 dotnet add package AutoCollection
 ```
-
 
 ## Documentation
 
@@ -31,9 +34,10 @@ Get started with AutoCollection by exploring our documentation:
 - [Using GenerateReadOnlyList](GenerateReadOnlyList.md) - Create immutable collection wrappers
 - [Using GenerateList](GenerateList.md) - Create mutable collection wrappers
 
-## Quick Examples
 
-### Creating a Read-Only Collection
+### Basic Usage
+
+Simply apply the `GenerateReadOnlyList` attribute to a partial class:
 
 ```csharp
 using AutoCollection;
@@ -44,23 +48,24 @@ public partial class StringCollection { }
 
 // Usage:
 var strings = new StringCollection(["one", "two", "three"]);
-Console.WriteLine(strings[0]); // "one"
+Console.WriteLine(strings.Count);    // 3
+Console.WriteLine(strings[0]);       // "one"
 ```
 
 
-### Creating a Mutable Collection
+For a mutable collection, use the `GenerateList` attribute:
 
 ```csharp
 using AutoCollection;
 
-// Create a mutable collection of integers
-[GenerateList(typeof(int))]
-public partial class NumberList { }
+// Create a mutable collection of strings
+[GenerateList(typeof(string))]
+public partial class MutableStringCollection { }
 
 // Usage:
-var numbers = new NumberList([1, 2]);
-numbers.Add(3);
-numbers[0] = 10;
+var strings = new MutableStringCollection(["one", "two"]);
+strings.Add("three");
+Console.WriteLine(strings.Count);    // 3
 ```
 
 
@@ -73,6 +78,7 @@ numbers[0] = 10;
 
 - [GitHub Repository](https://github.com/ChaseFlorell/AutoCollection)
 - [NuGet Package](https://www.nuget.org/packages/AutoCollection/)
+- [Documentation](https://github.com/ChaseFlorell/AutoCollection/blob/main/readme.md)
 
 ## License
 
